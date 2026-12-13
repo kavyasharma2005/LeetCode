@@ -1,25 +1,26 @@
 class Solution {
     public List<String> generateParenthesis(int n) 
     {
-        List<String> ans = new ArrayList<>();
-        generate("", 0, 0, n, ans);
+        List<String> ans =new ArrayList<>();
+        paranthesisSolve(n,0,0,"",ans);
         return ans;
     }
-
-    void generate(String s, int open, int close, int n, List<String> ans) 
+    void paranthesisSolve(int n,int open,int close,String current,List<String> ans)
     {
-        if (s.length() == 2 * n) 
+        if(current.length()==n*2)
         {
-            ans.add(s);
+            ans.add(current);
             return;
         }
-        if (open < n) 
+        //add open brakcet
+        if(open<n)
         {
-            generate(s + "(", open + 1, close, n, ans);
+            paranthesisSolve(n,open+1,close,current+"(",ans);
         }
-        if (close < open) 
+        //add close brakcet
+        if(close<open)
         {
-            generate(s + ")", open, close + 1, n, ans);
+            paranthesisSolve(n,open,close+1,current+")",ans);
         }
     }
 }
